@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe6e6;
+            text-align: center;
+        }
+
+        h1 { color: #d63384; font-size: 2.5rem; }
+
+        .container {
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #si { background-color: #ff4d6d; color: white; }
+
+        #no { background-color: #adb5bd; color: white; }
+
+        img { width: 200px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmS8mZfaW9uYWw/KztT2c4u8mYYUiCiS0/giphy.gif" alt="Cute Panda">
+        <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+        
+        <div class="buttons">
+            <button id="si">¡SÍ!</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('si');
+        const btnNo = document.getElementById('no');
+        let fontSize = 1.2;
+
+        const mensajesNo = [
+            "¿Estás segura ?",
+            "Que pesadilla...",
+            "¡Vamos na, por favor!",
+            "Onichan :(",
+            "¡Ratona! 💔"
+        ];
+        let indiceMensaje = 0;
+
+        btnNo.addEventListener('click', () => {
+            // Hacer el botón SI más grande
+            fontSize += 0.5;
+            btnSi.style.fontSize = fontSize + "rem";
+            btnSi.style.padding = (fontSize * 10) + "px " + (fontSize * 20) + "px";
+
+            // Cambiar el texto del botón NO
+            btnNo.innerText = mensajesNo[indiceMensaje];
+            indiceMensaje = (indiceMensaje + 1) % mensajesNo.length;
+        });
+
+       btnSi.addEventListener('click', () => {
+            document.body.innerHTML = `
+                <div class="container">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmS8mZfaW9uYWw/c7ka7qH7jH7/giphy.gif">
+                    <h1 style="color: #ff4d6d;">¡SABÍA QUE IBAS A DECIR QUE SÍ! 😍</h1>
+                    
+                    <div style="margin-top: 20px; padding: 15px; border: 2px dashed #ff4d6d; border-radius: 10px; background: #fff0f3;">
+                        <h2 style="color: #d63384;">Nuestra Cita:</h2>
+                        <p><strong>📍 Lugar:</strong> Alma cocina con Fuegos (https://maps.app.goo.gl/1rpcZKiiNFfzfowx8)</p>
+                        <p><strong>⏰ Hora:</strong> 8:00 PM</p>
+                        <p><strong>📅 Fecha:</strong> 14 de Febrero</p>
+                        <p style="font-style: italic; color: #666;">¡Paso por vos a las 7:00pm! ❤️</p>
+                    </div>
+                </div>
+            `;
+        });
